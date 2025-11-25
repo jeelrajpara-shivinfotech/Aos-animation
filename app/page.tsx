@@ -1,65 +1,79 @@
 import Image from "next/image";
+import logo from "@/assets/flowerLogo.png";
+import illustration from "@/assets/illustration-hero.svg";
+import AnimateOnScroll from "@/components/AnimateOnScroll";
+import AosOptions from "@/components/AosOptions";
+import Link from "next/link";
+import { FaGithub } from "react-icons/fa";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="max-w-7xl mx-auto px-6 md:px-16 py-10 overflow-hidden space-y-20">
+      <div className="flex items-center md:gap-x-[110px] gap-x-5" data-aos="zoom-stationary" data-aos-delay="1200" data-aos-duration="1000" data-aos-once="true">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src={logo}
+          alt="Logo"
+          className="w-10 md:w-12"
           priority
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+      </div>
+      <div className="flex flex-col md:flex-row justify-between mt-16 items-center gap-10 text-center lg:text-left md:text-left">
+        <div className="space-y-5 max-w-xl" >
+          <h2
+            className="text-4xl md:text-6xl font-bold text-[#212353]"
+            data-aos="fade-down" data-aos-delay="400" data-aos-once="true"
+          >
+            An open source AOS template
+          </h2>
+
+          <p className="text-slate-700 text-lg md:text-xl max-w-md" data-aos="fade-down" data-aos-delay="500">
+            Built with NextJS, TailwindCSS and AOS animation. I designed the
+            first illustration myself using character builder by sapiens.ui8.net
           </p>
+
+          <button className="rounded-3xl px-6 py-4 bg-purple-500 text-white hover:bg-purple-600 cursor-pointer" data-aos="fade-down" data-aos-delay="600">
+            Learn More
+          </button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+        <div
+          className="w-full md:w-[500px] lg:w-[600px]"
+         data-aos="fade-up"
+         data-aos-delay="700"
+         data-aos-offset="300"    
+         data-aos-easing="ease-out-cubic"
+        >
+          <Image
+            src={illustration}
+            alt="Hero Illustration"
+            className="w-full h-auto"
+            priority
+          />
+        </div>
+      </div>
+      <div>
+        <AnimateOnScroll />
+      </div>
+      <div>
+        <AosOptions />
+      </div>
+        <section
+          className="flex justify-center items-center hover:text-purple-600"
+          data-aos="zoom-in"
+          data-aos-offset="10"
+        >
+          <Link
+            href="https://github.com/jeelrajpara-shivinfotech/Aos-animation"
+            className="flex justify-center items-center gap-1 group"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <p className="text-sm font-semibold text-slate-500 group-hover:text-purple-600">
+              View project on
+            </p>
+            <p><FaGithub /></p>
+            <p className="font-bold">GitHub</p>
+          </Link>
+        </section>
     </div>
   );
 }
